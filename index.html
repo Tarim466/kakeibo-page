@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="page-header">
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>家計簿</h1>
+      <p class="header-description">収入と支出を記録して、日々のお金の流れを管理しましょう。</p>
+    </div>
+  </header>
+
+  <main>
+    <p id="app-message" class="app-message" role="status" aria-live="polite" hidden></p>
+    <div class="dashboard">
+      <section class="panel entry-panel" aria-labelledby="entry-heading">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="entry-heading">家計簿に登録</h2>
+            <p>項目を入力してください</p>
+          </div>
+        </div>
+        <form>
+          <p class="form-field">
+            <label for="entry-date">日付</label>
+            <input type="date" id="entry-date" name="date" required>
+          </p>
+          <p class="form-field">
+            <label for="entry-item">品目</label>
+            <input type="text" id="entry-item" name="item" placeholder="例：食料品" required>
+          </p>
+          <p class="form-field">
+            <label for="entry-type">区分</label>
+            <select id="entry-type" name="type" required>
+              <option value="expense">支出</option>
+              <option value="income">収入</option>
+            </select>
+          </p>
+          <p class="form-field">
+            <label for="entry-amount">金額</label>
+            <span class="amount-input">
+              <input type="number" id="entry-amount" name="amount" min="1" step="1" placeholder="0" required>
+              <span>円</span>
+            </span>
+          </p>
+          <button type="submit">追加する <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <div class="display-column">
+        <section class="panel summary-panel" aria-labelledby="summary-heading">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <h2 id="summary-heading">合計金額</h2>
+              <p>現在の収支状況</p>
+            </div>
+          </div>
+          <div class="summary-cards">
+            <div class="summary-card income-card">
+              <span>収入合計</span>
+              <strong><output aria-label="収入合計">0</output><small>円</small></strong>
+            </div>
+            <div class="summary-card expense-card">
+              <span>支出合計</span>
+              <strong><output aria-label="支出合計">0</output><small>円</small></strong>
+            </div>
+            <div class="summary-card balance-card">
+              <span>差引合計</span>
+              <strong><output aria-label="差引合計">0</output><small>円</small></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <div>
+              <h2 id="list-heading">登録データ一覧</h2>
+              <p>登録した明細を確認できます</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>登録された家計簿データ</caption>
+              <thead>
+                <tr>
+                  <th scope="col">日付</th>
+                  <th scope="col">品目</th>
+                  <th scope="col">区分</th>
+                  <th scope="col">金額</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
